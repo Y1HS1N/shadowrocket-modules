@@ -1,0 +1,16 @@
+#!name=高德地图去广告
+#!desc=单独版：只处理高德地图开屏与首页推广，MITM 仅 *.amap.com。脚本源自 akiralereal/shadowrocket-toolkit（固定提交）。
+
+[URL Rewrite]
+^https?://amap-aos-info-nogw\.amap\.com/ws/aos/alimama(?:[/?#]|$) reject-200
+^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/aos/alimama/splash_screen(?:[/?#]|$) reject-200
+^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/asa/ads_attribution(?:[/?#]|$) reject
+^https?://optimus-ads\.amap\.com/uploadimg/[A-Za-z0-9_-]+\.gif(?:[?#]|$) reject-img
+^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/v\d+/ai_rec(?:[/?#]|$) reject-dict
+^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/shield/scene/recommend(?:[/?#]|$) reject-dict
+
+[Script]
+amap_response=type=http-response,pattern=^https?://(?:[A-Za-z0-9-]+\.)+amap\.com/ws/(?:faas/amap-navigation/main-page|message/notice/list|msgbox/pull|promotion-web/resource|shield/(?:dsp/profile/index/nodefaas[^/?#]*|frogserver/aocs/updatable|search/(?:nearbyrec_smart|new_hotword))|valueadded/alimama/splash_screen)(?:[/?#]|$),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/akiralereal/shadowrocket-toolkit/0936bba72921a671409a162895147aba320c5c02/scripts/amap.js
+
+[MITM]
+hostname = %APPEND% *.amap.com
